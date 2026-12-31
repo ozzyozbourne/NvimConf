@@ -8,7 +8,6 @@ local ts = {
     json       = "json",
     sh         = "bash",
     zig        = "zig",
-    odin       = "odin",
     c          = "c",
     cpp        = "cpp",
     rust       = "rust",
