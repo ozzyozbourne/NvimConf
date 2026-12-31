@@ -9,8 +9,6 @@ local ts = {
     sh         = "bash",
     zig        = "zig",
     odin       = "odin",
-    go         = "go",
-    gotmpl     = "gotmpl",
     c          = "c",
     cpp        = "cpp",
     rust       = "rust",
@@ -19,10 +17,6 @@ local ts = {
 vim.g.mapleader = " "
 vim.g.fff = { lazy_sync = true, debug = { enabled = true, show_scores = true } }
 vim.g.lean_config = { mappings = true }
-vim.g.netrw_banner = 0
-vim.g.netrw_liststyle = 3
-
-vim.filetype.add({ extension = { gotmpl = "gotmpl", gohtml = "gotmpl" } })
 
 vim.api.nvim_create_autocmd("PackChanged", {
     group = vim.api.nvim_create_augroup("pack_changed", { clear = true }),
@@ -63,9 +57,6 @@ vim.pack.add({
 require("snacks").setup( {image = { enabled = true }} )
 require("nvim-treesitter").install(vim.tbl_values(ts))
 
-vim.lsp.config("gopls", {
-    settings = { gopls = { templateExtensions = { "gotmpl", "gohtml" } } },
-})
 vim.lsp.config("lua_ls", {
     on_init = function(client)
         local ws = client.workspace_folders and client.workspace_folders[1]
@@ -73,7 +64,7 @@ vim.lsp.config("lua_ls", {
             and (vim.uv.fs_stat(ws.name .. "/.luarc.json") or vim.uv.fs_stat(ws.name .. "/.luarc.jsonc")) then
             return
         end
-        client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
+        client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua --[[@as table]], {
             runtime   = { version = "LuaJIT", path = { "lua/?.lua", "lua/?/init.lua" } },
             workspace = { checkThirdParty = false, library = { vim.env.VIMRUNTIME } },
         })
