@@ -100,7 +100,7 @@ The leader key is `Space`.
 Run the native package update UI from Neovim:
 
 ```vim
-:lua vim.pack.update()
+:packupdate
 ```
 
 Review and confirm the changes. The lockfile and plugin-specific setup hooks are updated automatically.
