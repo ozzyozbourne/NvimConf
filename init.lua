@@ -70,7 +70,7 @@ vim.lsp.config("lua_ls", {
         })
     end,
 })
-vim.lsp.enable({ "pyrefly", "gopls", "rust_analyzer", "tsc", "jsonls", "html", "cssls", "lua_ls" })
+vim.lsp.enable({ "pyrefly", "rust_analyzer", "tsc", "html", "cssls", "lua_ls" })
 
 vim.o.termguicolors = true
 vim.o.nu = true
