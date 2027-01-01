@@ -11,6 +11,7 @@ local ts = {
     c          = "c",
     cpp        = "cpp",
     rust       = "rust",
+    racket     = "racket",
     blood      = "blood",
 }
 
@@ -100,7 +101,11 @@ vim.lsp.config("blood", {
         if root then on_dir(root) end
     end,
 })
-vim.lsp.enable({ "pyrefly", "rust_analyzer", "tsc", "html", "cssls", "lua_ls", "blood" })
+vim.lsp.config("racket_langserver", {
+    filetypes = { "racket" },
+    root_markers = { "info.rkt", ".git" },
+})
+vim.lsp.enable({ "pyrefly", "rust_analyzer", "tsc", "html", "cssls", "lua_ls", "blood", "racket_langserver" })
 
 vim.o.termguicolors = true
 vim.o.nu = true
