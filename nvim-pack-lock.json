@@ -20,6 +20,10 @@
       "rev": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
+    "scribble.vim": {
+      "rev": "3079d40a2399c5de5099f53d64d6a0d03bb3f908",
+      "src": "https://github.com/benknoble/scribble.vim"
+    },
     "snacks.nvim": {
       "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
       "src": "https://github.com/folke/snacks.nvim"

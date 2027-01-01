@@ -73,6 +73,7 @@ vim.pack.add({
   b .. 'folke/snacks.nvim',
   b .. 'Julian/lean.nvim',
   b .. 'neovim/nvim-lspconfig',
+  b .. 'benknoble/scribble.vim',
 })
 
 require("snacks").setup( {image = { enabled = true }} )
@@ -102,8 +103,15 @@ vim.lsp.config("blood", {
     end,
 })
 vim.lsp.config("racket_langserver", {
-    filetypes = { "racket" },
-    root_markers = { "info.rkt", ".git" },
+    filetypes = { "racket", "scribble" },
+    root_dir = function(bufnr, on_dir)
+        -- Article bodies read with scribble/reader have no module header.
+        if vim.bo[bufnr].filetype == "scribble" then
+            local first = vim.api.nvim_buf_get_lines(bufnr, 0, 1, false)[1] or ""
+            if not first:match("^#lang%s") and not first:match("^#reader%s") then return end
+        end
+        on_dir(vim.fs.root(bufnr, { "info.rkt", ".git" }))
+    end,
 })
 vim.lsp.enable({ "pyrefly", "rust_analyzer", "tsc", "html", "cssls", "lua_ls", "blood", "racket_langserver" })
 
