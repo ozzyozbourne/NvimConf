@@ -11,11 +11,21 @@ local ts = {
     c          = "c",
     cpp        = "cpp",
     rust       = "rust",
+    blood      = "blood",
 }
 
 vim.g.mapleader = " "
 vim.g.fff = { lazy_sync = true, debug = { enabled = true, show_scores = true } }
 vim.g.lean_config = { mappings = true }
+
+vim.api.nvim_create_autocmd("User", {
+    pattern = "TSUpdate",
+    callback = function()
+        require("nvim-treesitter.parsers").blood = {
+            install_info = { url = "https://github.com/anomalyco/tree-sitter-blood" },
+        }
+    end,
+})
 
 vim.api.nvim_create_autocmd("PackChanged", {
     group = vim.api.nvim_create_augroup("pack_changed", { clear = true }),
@@ -40,6 +50,11 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function(ev)
         local ok, err = pcall(vim.treesitter.start, ev.buf, ts[ev.match])
         if not ok then vim.notify("treesitter: " .. tostring(err), vim.log.levels.WARN) end
+        if ok and ev.match == "blood" then
+            vim.wo[0][0].foldmethod = "expr"
+            vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            vim.wo[0][0].foldlevel = 99
+        end
     end
 })
 
@@ -69,7 +84,17 @@ vim.lsp.config("lua_ls", {
         })
     end,
 })
-vim.lsp.enable({ "pyrefly", "rust_analyzer", "tsc", "html", "cssls", "lua_ls" })
+vim.lsp.config("blood", {
+    cmd = { vim.fn.exepath("blood") ~= "" and "blood" or vim.fn.expand("~/.blood/bin/blood"), "lsp" },
+    filetypes = { "blood" },
+    root_dir = function(bufnr, on_dir)
+        local root = vim.fs.root(bufnr, "workspace.blood")
+            or vim.fs.root(bufnr, "package.blood")
+            or vim.fs.root(bufnr, ".git")
+        if root then on_dir(root) end
+    end,
+})
+vim.lsp.enable({ "pyrefly", "rust_analyzer", "tsc", "html", "cssls", "lua_ls", "blood" })
 
 vim.o.termguicolors = true
 vim.o.nu = true
