@@ -18,6 +18,12 @@ vim.g.mapleader = " "
 vim.g.fff = { lazy_sync = true, debug = { enabled = true, show_scores = true } }
 vim.g.lean_config = { mappings = true }
 
+vim.filetype.add({
+    extension = {
+        blood = "blood",
+    },
+})
+
 vim.api.nvim_create_autocmd("User", {
     pattern = "TSUpdate",
     callback = function()
