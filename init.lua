@@ -56,7 +56,7 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function(ev)
         local ok, err = pcall(vim.treesitter.start, ev.buf, ts[ev.match])
         if not ok then vim.notify("treesitter: " .. tostring(err), vim.log.levels.WARN) end
-        if ok and ev.match == "blood" then
+        if ok then
             vim.wo[0][0].foldmethod = "expr"
             vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
             vim.wo[0][0].foldlevel = 99
